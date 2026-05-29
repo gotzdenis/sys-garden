@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SYS-Garden – Beet Detail</title>
+
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/layout.css">
+    <link rel="stylesheet" href="../css/components.css">
+    <link rel="stylesheet" href="../css/responsive.css">
+    <link rel="stylesheet" href="../css/gewaechshaus-detail.css">
+
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+</head>
+
+<body class="greenhouse-detail-page">
+
+    <div class="greenhouse-background"></div>
+    <div class="greenhouse-overlay"></div>
+
+    <main class="detail-container">
+
+        <a href="beete.html" class="back-button">
+            <i class="fa-solid fa-arrow-left"></i>
+            Zurück zu Beete
+        </a>
+
+        <section class="page-header">
+            <h1>🌱 Beet 4</h1>
+            <p>Detailverwaltung dieses Beetes.</p>
+        </section>
+
+        <section class="detail-grid">
+
+            <article class="detail-card">
+                <button class="edit-btn">
+                    <i class="fa-solid fa-pen"></i>
+                </button>
+
+                <h2><i class="fa-solid fa-seedling"></i> Pflanzenbestand</h2>
+                <ul>
+                    <li>🌱 Noch leer</li>
+                </ul>
+            </article>
+
+            <article class="detail-card">
+                <button class="edit-btn">
+                    <i class="fa-solid fa-pen"></i>
+                </button>
+
+                <h2><i class="fa-solid fa-clipboard-check"></i> Aufgaben</h2>
+                <ul>
+                    <li>Keine Aufgaben vorhanden</li>
+                </ul>
+            </article>
+
+            <article class="detail-card">
+                <button class="edit-btn">
+                    <i class="fa-solid fa-pen"></i>
+                </button>
+
+                <h2><i class="fa-solid fa-calendar-days"></i> Saisonplan</h2>
+                <p>Keine Einträge vorhanden.</p>
+            </article>
+
+            <article class="detail-card">
+                <button class="edit-btn">
+                    <i class="fa-solid fa-pen"></i>
+                </button>
+
+                <h2><i class="fa-solid fa-note-sticky"></i> Notizen</h2>
+                <p>Keine Notizen vorhanden.</p>
+            </article>
+
+            <article class="detail-card">
+                <button class="edit-btn">
+                    <i class="fa-solid fa-droplet"></i>
+                </button>
+
+                <h2><i class="fa-solid fa-droplet"></i> Bewässerung</h2>
+                <p>Keine Bewässerungsinfos vorhanden.</p>
+            </article>
+
+        <article class="detail-card">
+    <button class="edit-btn">
+        <i class="fa-solid fa-pen"></i>
+    </button>
+
+    <h2><i class="fa-solid fa-basket-shopping"></i> Erntejournal</h2>
+    <p>Keine Ernteeinträge vorhanden.</p>
+</article>
+
+<article class="detail-card analysis-card">
+    <h2><i class="fa-solid fa-leaf"></i> Pflanzenanalyse</h2>
+    <div id="plantAnalysis">
+        <p>Noch keine Pflanzen ausgewählt.</p>
+    </div>
+</article>
+
+</section>
+
+    </main>
+
+    <nav class="bottom-nav">
+
+        <a href="../index.html" class="nav-item">
+            <i class="fa-solid fa-house"></i>
+            <span>Übersicht</span>
+            <small>Gartenstatus</small>
+        </a>
+
+        <a href="beete.html" class="nav-item active">
+            <i class="fa-solid fa-box"></i>
+            <span>Beete</span>
+            <small>Verwaltung</small>
+        </a>
+
+        <a href="gewaechshaus.html" class="nav-item">
+            <i class="fa-solid fa-warehouse"></i>
+            <span>Gewächshaus</span>
+            <small>Anzucht</small>
+        </a>
+
+        <a href="pflanzen.html" class="nav-item">
+            <i class="fa-solid fa-seedling"></i>
+            <span>Pflanzen</span>
+            <small>Bestand</small>
+        </a>
+
+        <a href="aufgaben.html" class="nav-item">
+            <i class="fa-solid fa-clipboard-check"></i>
+            <span>Aufgaben</span>
+            <small>ToDos</small>
+        </a>
+
+        <a href="obst.html" class="nav-item">
+            <i class="fa-solid fa-apple-whole"></i>
+            <span>Obst</span>
+            <small>Pflege</small>
+        </a>
+
+        <a href="kalender.html" class="nav-item">
+            <i class="fa-solid fa-calendar-days"></i>
+            <span>Kalender</span>
+            <small>Aussaat</small>
+        </a>
+
+        <a href="mischkultur.html" class="nav-item">
+            <i class="fa-solid fa-handshake"></i>
+            <span>Mischkultur</span>
+            <small>Partner</small>
+        </a>
+
+        <a href="notizen.html" class="nav-item">
+            <i class="fa-solid fa-note-sticky"></i>
+            <span>Notizen</span>
+            <small>Journal</small>
+        </a>
+
+    </nav>
+
+    <script>
+        const pageKey = "sysGardenBeet4";
+    </script>
+
+    <script src="../js/plants-data.js"></script>
+    <script src="../js/greenhouse-edit.js"></script>
+
+</body>
+</html>

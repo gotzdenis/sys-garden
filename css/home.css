@@ -1,0 +1,355 @@
+/* =========================
+   SYS-GARDEN HOME
+========================= */
+
+html,
+body,
+body.home-page {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    min-height: 100vh;
+    overflow-x: hidden;
+    overflow-y: auto;
+    background: transparent;
+    font-family: "Segoe UI", Arial, sans-serif;
+    color: white;
+    position: relative;
+}
+
+/* globale Header verstecken */
+header,
+.site-header,
+.top-nav,
+.main-header,
+.navbar,
+nav:not(.bottom-nav) {
+    display: none !important;
+}
+
+/* Background */
+
+.home-background {
+    position: fixed;
+    inset: 0;
+
+    background-image: url("../assets/images/home-garden-bg.png");
+    background-size: cover;
+    background-position: center 15%;
+    background-repeat: no-repeat;
+
+    z-index: 0;
+}
+
+/* Overlay */
+
+.background-overlay {
+    position: fixed;
+    inset: 0;
+
+    background: rgba(0, 0, 0, 0.08);
+
+    z-index: 1;
+}
+
+/* Content */
+
+.home-container,
+.bottom-nav {
+    position: relative;
+    z-index: 10;
+}
+
+/* Layout */
+
+.home-container {
+    min-height: 100vh;
+    padding-bottom: 180px;
+}
+
+/* =========================
+   DASHBOARD
+========================= */
+
+.dashboard-grid {
+    position: relative;
+    z-index: 5;
+
+    display: grid;
+
+    grid-template-columns:
+        repeat(auto-fit, minmax(260px, 1fr));
+
+    gap: 28px;
+
+    padding: 170px 60px 0;
+}
+
+/* Cards */
+
+.dashboard-card,
+.dashboard-warning-card {
+
+    background:
+        linear-gradient(
+            135deg,
+            rgba(65, 92, 56, 0.72),
+            rgba(11, 58, 20, 0.72)
+        );
+
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+
+    border-radius: 28px;
+
+    border:
+        1px solid rgba(255,255,255,0.08);
+
+    box-shadow:
+        0 10px 28px rgba(0,0,0,0.25),
+        inset 0 1px 0 rgba(255,255,255,0.04);
+
+    padding: 28px;
+
+    color: white;
+}
+
+/* Titel */
+
+.dashboard-card h2,
+.dashboard-warning-card h2 {
+
+    margin: 0 0 20px;
+
+    font-size: 1.4rem;
+}
+
+/* Zahlen */
+
+.dashboard-card p {
+
+    margin: 35px 0 0;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    font-size: 4rem;
+    font-weight: 700;
+
+    color: #d9ffbf;
+}
+
+/* Warnungen */
+
+.dashboard-warning-section {
+    position: relative;
+    z-index: 5;
+
+    padding: 35px 60px 180px;
+}
+
+.dashboard-warning-card {
+    min-height: 120px;
+}
+
+.dashboard-warning-card ul {
+    margin: 0;
+    padding-left: 22px;
+}
+
+.dashboard-warning-card li {
+    margin-bottom: 12px;
+    line-height: 1.5;
+}
+
+/* =========================
+   BOTTOM NAVIGATION
+========================= */
+
+.bottom-nav {
+    position: fixed;
+    left: 50%;
+    transform: translateX(-50%);
+    bottom: 20px;
+
+    width: calc(100% - 40px);
+    max-width: 1650px;
+    height: 138px;
+
+    display: flex;
+    justify-content: space-evenly;
+    align-items: center;
+
+    padding: 0 20px;
+    gap: 8px;
+
+    background: rgba(14, 42, 18, 0.72);
+
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+
+    border-radius: 32px;
+
+    border:
+        1px solid rgba(180, 255, 180, 0.08);
+
+    box-shadow:
+        0 18px 40px rgba(0,0,0,0.25),
+        inset 0 1px 0 rgba(255,255,255,0.04);
+}
+
+/* Navigation */
+
+.nav-item {
+    flex: 1;
+    height: 100%;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+
+    gap: 8px;
+
+    text-decoration: none;
+
+    color: rgba(255,255,255,0.92);
+
+    transition: all 0.25s ease;
+}
+
+.nav-item:hover {
+    transform: translateY(-3px);
+    color: #dfffd7;
+}
+
+.nav-item.active {
+    color: #baff95;
+}
+
+.nav-item i {
+    font-size: 1.55rem;
+}
+
+.nav-item span {
+    font-size: 0.95rem;
+    font-weight: 600;
+}
+
+.nav-item small {
+    font-size: 0.68rem;
+    opacity: 0.70;
+}
+
+/* =========================
+   TABLET
+========================= */
+
+@media (max-width: 1200px) {
+
+    .dashboard-grid {
+        padding: 140px 35px 0;
+    }
+
+    .dashboard-warning-section {
+        padding: 35px 35px 180px;
+    }
+
+    .bottom-nav {
+        height: 120px;
+    }
+
+    .nav-item i {
+        font-size: 1.3rem;
+    }
+
+    .nav-item span {
+        font-size: 0.8rem;
+    }
+
+    .nav-item small {
+        font-size: 0.58rem;
+    }
+}
+
+/* =========================
+   MOBILE
+========================= */
+
+@media (max-width: 768px) {
+
+    body.home-page {
+        overflow: auto;
+    }
+
+    .home-background {
+        background-position: center center;
+    }
+
+    .home-container {
+        padding-bottom: 120px;
+    }
+
+    .dashboard-grid {
+        padding: 110px 20px 0;
+
+        grid-template-columns: 1fr;
+
+        gap: 18px;
+    }
+
+    .dashboard-card,
+    .dashboard-warning-card {
+        padding: 22px;
+        border-radius: 22px;
+    }
+
+    .dashboard-card p {
+        font-size: 2.6rem;
+    }
+
+    .dashboard-warning-section {
+        padding: 25px 20px 140px;
+    }
+
+    .bottom-nav {
+        width: calc(100% - 10px);
+
+        left: 5px;
+        right: 5px;
+
+        transform: none;
+
+        bottom: 5px;
+
+        height: 92px;
+
+        border-radius: 20px;
+
+        overflow-x: auto;
+
+        justify-content: flex-start;
+
+        padding: 0 8px;
+
+        gap: 6px;
+    }
+
+    .nav-item {
+        min-width: 95px;
+        flex: none;
+    }
+
+    .nav-item i {
+        font-size: 1.1rem;
+    }
+
+    .nav-item span {
+        font-size: 0.68rem;
+    }
+
+    .nav-item small {
+        font-size: 0.52rem;
+    }
+}

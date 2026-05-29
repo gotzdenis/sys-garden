@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>SYS-Garden | Notizen</title>
+
+<link rel="stylesheet" href="../css/style.css">
+<link rel="stylesheet" href="../css/layout.css">
+<link rel="stylesheet" href="../css/components.css">
+<link rel="stylesheet" href="../css/responsive.css">
+<link rel="stylesheet" href="../css/home.css">
+
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+<style>
+
+.page-header {
+
+    width:100%;
+    max-width:1650px;
+
+    margin:0 auto;
+
+    padding:160px 60px 40px;
+
+    text-align:center;
+
+    color:white;
+}
+
+.page-header h1 {
+
+    font-size:3rem;
+
+    margin-bottom:10px;
+}
+
+.page-header p {
+
+    opacity:.85;
+}
+
+.notes-wrapper {
+
+    max-width:1000px;
+
+    margin:auto;
+
+    padding:0 60px 220px;
+}
+
+.note-card {
+
+    background:rgba(30,60,30,.55);
+
+    backdrop-filter:blur(20px);
+
+    border-radius:28px;
+
+    padding:28px;
+
+    color:white;
+
+    border:1px solid rgba(255,255,255,.06);
+
+    box-shadow:
+    0 15px 40px rgba(0,0,0,.25);
+
+    margin-bottom:25px;
+}
+
+.note-card h2 {
+
+    margin-top:0;
+}
+
+textarea {
+
+    width:100%;
+
+    min-height:180px;
+
+    resize:vertical;
+
+    border:none;
+
+    border-radius:16px;
+
+    padding:15px;
+
+    font-size:1rem;
+}
+
+.save-btn {
+
+    margin-top:15px;
+
+    padding:12px 20px;
+
+    border:none;
+
+    border-radius:14px;
+
+    cursor:pointer;
+
+    font-size:1rem;
+
+    background:#4caf50;
+
+    color:white;
+}
+
+.saved-note {
+
+    margin-top:15px;
+
+    padding:15px;
+
+    border-radius:16px;
+
+    background:rgba(255,255,255,.08);
+}
+
+.saved-date {
+
+    opacity:.7;
+
+    font-size:.85rem;
+
+    margin-bottom:10px;
+}
+
+@media(max-width:768px){
+
+.page-header {
+
+padding:120px 20px 30px;
+}
+
+.page-header h1 {
+
+font-size:2rem;
+}
+
+.notes-wrapper {
+
+padding:0 20px 170px;
+}
+
+}
+
+</style>
+
+</head>
+
+<body class="home-page">
+
+<div class="home-background"></div>
+<div class="background-overlay"></div>
+
+<main class="home-container">
+
+<section class="page-header">
+
+<h1>📝 Gartenjournal</h1>
+
+<p>
+Notizen, Beobachtungen und Ideen
+für deinen Garten.
+</p>
+
+</section>
+
+<section class="notes-wrapper">
+
+    <article class="note-card">
+
+        <h2>Neue Notiz</h2>
+
+        <textarea
+        id="noteInput"
+        placeholder="Heute habe ich ...">
+        </textarea>
+
+        <button
+        class="save-btn"
+        id="saveNote">
+
+        Speichern
+
+        </button>
+
+    </article>
+
+    <div id="notesContainer">
+
+    </div>
+
+</section>
+
+</main>
+
+<nav class="bottom-nav">
+
+<a href="../index.html" class="nav-item">
+<i class="fa-solid fa-house"></i>
+<span>Übersicht</span>
+<small>Gartenstatus</small>
+</a>
+
+<a href="beete.html" class="nav-item">
+<i class="fa-solid fa-box"></i>
+<span>Beete</span>
+<small>Verwaltung</small>
+</a>
+
+<a href="gewaechshaus.html" class="nav-item">
+<i class="fa-solid fa-warehouse"></i>
+<span>Gewächshaus</span>
+<small>Anzucht</small>
+</a>
+
+<a href="pflanzen.html" class="nav-item">
+<i class="fa-solid fa-seedling"></i>
+<span>Pflanzen</span>
+<small>Bestand</small>
+</a>
+
+<a href="aufgaben.html" class="nav-item">
+<i class="fa-solid fa-clipboard-check"></i>
+<span>Aufgaben</span>
+<small>ToDos</small>
+</a>
+
+<a href="obst.html" class="nav-item">
+<i class="fa-solid fa-apple-whole"></i>
+<span>Obst</span>
+<small>Pflege</small>
+</a>
+
+<a href="kalender.html" class="nav-item">
+<i class="fa-solid fa-calendar-days"></i>
+<span>Kalender</span>
+<small>Aussaat</small>
+</a>
+
+<a href="mischkultur.html" class="nav-item">
+<i class="fa-solid fa-handshake"></i>
+<span>Mischkultur</span>
+<small>Partner</small>
+</a>
+
+<a href="notizen.html" class="nav-item active">
+<i class="fa-solid fa-note-sticky"></i>
+<span>Notizen</span>
+<small>Journal</small>
+</a>
+
+</nav>
+
+<script>
+
+const STORAGE_KEY =
+"sysGardenNotes";
+
+const saveBtn =
+document.getElementById("saveNote");
+
+const noteInput =
+document.getElementById("noteInput");
+
+const notesContainer =
+document.getElementById("notesContainer");
+
+function loadNotes(){
+
+const notes =
+JSON.parse(
+localStorage.getItem(STORAGE_KEY)
+) || [];
+
+notesContainer.innerHTML = "";
+
+notes.reverse().forEach(note => {
+
+const card =
+document.createElement("article");
+
+card.className =
+"note-card";
+
+card.innerHTML = `
+
+<div class="saved-date">
+${note.date}
+</div>
+
+<div>
+${note.text}
+</div>
+
+`;
+
+notesContainer.appendChild(card);
+
+});
+
+}
+
+saveBtn.addEventListener("click", () => {
+
+const text =
+noteInput.value.trim();
+
+if(!text) return;
+
+const notes =
+JSON.parse(
+localStorage.getItem(STORAGE_KEY)
+) || [];
+
+notes.push({
+
+date:
+new Date().toLocaleString("de-DE"),
+
+text
+
+});
+
+localStorage.setItem(
+STORAGE_KEY,
+JSON.stringify(notes)
+);
+
+noteInput.value = "";
+
+loadNotes();
+
+});
+
+loadNotes();
+
+</script>
+
+</body>
+</html>

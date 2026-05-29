@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>SYS-Garden | Mischkultur</title>
+
+<link rel="stylesheet" href="../css/style.css">
+<link rel="stylesheet" href="../css/layout.css">
+<link rel="stylesheet" href="../css/components.css">
+<link rel="stylesheet" href="../css/responsive.css">
+<link rel="stylesheet" href="../css/home.css">
+
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+<style>
+
+.page-header {
+
+    width: 100%;
+    max-width: 1650px;
+
+    margin: 0 auto;
+
+    padding: 160px 60px 40px;
+
+    text-align: center;
+
+    color: white;
+}
+
+.page-header h1 {
+
+    font-size: 3rem;
+    margin-bottom: 10px;
+}
+
+.page-header p {
+
+    opacity: .85;
+}
+
+.mix-card {
+
+    background: rgba(30,60,30,.55);
+
+    backdrop-filter: blur(20px);
+
+    border-radius: 28px;
+
+    padding: 28px;
+
+    color: white;
+
+    border: 1px solid rgba(255,255,255,.06);
+
+    box-shadow:
+    0 15px 40px rgba(0,0,0,.25);
+}
+
+.mix-card h2 {
+
+    margin-top: 0;
+    margin-bottom: 20px;
+
+    font-size: 1.6rem;
+
+    color: #dfffd7;
+}
+
+.good {
+
+    color: #9dff9d;
+
+    margin-top: 20px;
+    margin-bottom: 10px;
+
+    font-size: 1.1rem;
+}
+
+.bad {
+
+    color: #ff9d9d;
+
+    margin-top: 20px;
+    margin-bottom: 10px;
+
+    font-size: 1.1rem;
+}
+
+.mix-card ul {
+
+    margin: 0;
+    padding-left: 20px;
+}
+
+.mix-card li {
+
+    margin-bottom: 10px;
+}
+
+@media(max-width:768px){
+
+.page-header {
+
+padding:120px 20px 30px;
+}
+
+.page-header h1 {
+
+font-size:2rem;
+}
+
+.mix-grid {
+
+padding:0 20px 170px;
+}
+
+}
+
+</style>
+
+</head>
+
+<body class="home-page">
+
+<div class="home-background"></div>
+<div class="background-overlay"></div>
+
+<main class="home-container">
+
+<section class="page-header">
+
+<h1>🤝 Mischkultur</h1>
+
+<p>
+Gute und schlechte Pflanzennachbarn
+im SYS-Garden.
+</p>
+
+</section>
+
+<section style="
+max-width:900px;
+margin:auto;
+padding:0 60px 220px;
+">
+
+    <article class="mix-card">
+
+        <h2>🌱 Pflanze auswählen</h2>
+
+        <select id="plantSelector" style="
+        width:100%;
+        padding:14px;
+        border-radius:14px;
+        font-size:1rem;
+        margin-top:10px;
+
+        background:rgba(20,40,20,.8);
+        color:white;
+
+        border:1px solid rgba(255,255,255,.1);
+        ">
+        </select>
+
+    </article>
+
+    <br>
+
+    <article class="mix-card" id="plantDetails">
+
+    </article>
+
+</section>
+
+</main>
+
+<nav class="bottom-nav">
+
+<a href="../index.html" class="nav-item">
+<i class="fa-solid fa-house"></i>
+<span>Übersicht</span>
+<small>Gartenstatus</small>
+</a>
+
+<a href="beete.html" class="nav-item">
+<i class="fa-solid fa-box"></i>
+<span>Beete</span>
+<small>Verwaltung</small>
+</a>
+
+<a href="gewaechshaus.html" class="nav-item">
+<i class="fa-solid fa-warehouse"></i>
+<span>Gewächshaus</span>
+<small>Anzucht</small>
+</a>
+
+<a href="pflanzen.html" class="nav-item">
+<i class="fa-solid fa-seedling"></i>
+<span>Pflanzen</span>
+<small>Bestand</small>
+</a>
+
+<a href="aufgaben.html" class="nav-item">
+<i class="fa-solid fa-clipboard-check"></i>
+<span>Aufgaben</span>
+<small>ToDos</small>
+</a>
+
+<a href="obst.html" class="nav-item">
+<i class="fa-solid fa-apple-whole"></i>
+<span>Obst</span>
+<small>Pflege</small>
+</a>
+
+<a href="kalender.html" class="nav-item">
+<i class="fa-solid fa-calendar-days"></i>
+<span>Kalender</span>
+<small>Aussaat</small>
+</a>
+
+<a href="mischkultur.html" class="nav-item active">
+<i class="fa-solid fa-handshake"></i>
+<span>Mischkultur</span>
+<small>Partner</small>
+</a>
+
+<a href="notizen.html" class="nav-item">
+<i class="fa-solid fa-note-sticky"></i>
+<span>Notizen</span>
+<small>Journal</small>
+</a>
+
+</nav>
+
+<script src="../js/plants-data.js"></script>
+
+<script>
+
+const selector =
+document.getElementById("plantSelector");
+
+const details =
+document.getElementById("plantDetails");
+
+function renderPlant(plant) {
+
+details.innerHTML = `
+
+<h2>🌱 ${plant.name}</h2>
+
+<h3 class="good">
+✅ Gute Nachbarn
+</h3>
+
+<ul>
+${
+plant.goodNeighbors?.map(item =>
+`<li>${item}</li>`
+).join("") || "<li>Keine Daten</li>"
+}
+</ul>
+
+<br>
+
+<h3 class="bad">
+❌ Schlechte Nachbarn
+</h3>
+
+<ul>
+${
+plant.badNeighbors?.map(item =>
+`<li>${item}</li>`
+).join("") || "<li>Keine Daten</li>"
+}
+</ul>
+
+`;
+
+}
+
+plantsDatabase
+.sort((a,b)=>a.name.localeCompare(b.name))
+.forEach((plant) => {
+
+const option =
+document.createElement("option");
+
+option.value = plant.name;
+option.textContent = plant.name;
+
+selector.appendChild(option);
+
+});
+
+selector.addEventListener("change", () => {
+
+const selectedPlant =
+plantsDatabase.find(
+p => p.name === selector.value
+);
+
+renderPlant(selectedPlant);
+
+});
+
+selector.selectedIndex = 0;
+
+const firstPlant =
+plantsDatabase.find(
+p => p.name === selector.value
+);
+
+renderPlant(firstPlant);
+
+</script>
+
+</body>
+</html>

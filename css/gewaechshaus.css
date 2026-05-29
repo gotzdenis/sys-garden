@@ -1,0 +1,322 @@
+/* =========================
+   SYS-GARDEN GEWÄCHSHAUS
+========================= */
+
+html,
+body,
+body.greenhouse-page {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    min-height: 100vh;
+    overflow-x: hidden;
+    overflow-y: auto;
+    background: transparent;
+    font-family: "Segoe UI", Arial, sans-serif;
+    color: white;
+    position: relative;
+}
+
+/* Header ausblenden */
+header,
+.site-header,
+.top-nav,
+.main-header,
+.navbar,
+nav:not(.bottom-nav) {
+    display: none !important;
+}
+
+/* Background */
+.greenhouse-background {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+
+    background-image: url("../assets/images/home-garden-bg.png");
+    background-size: cover;
+    background-position: center 15%;
+    background-repeat: no-repeat;
+
+    z-index: 0;
+}
+
+.greenhouse-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+
+    background: rgba(0, 0, 0, 0.08);
+
+    z-index: 1;
+}
+
+/* Content */
+.greenhouse-container,
+.bottom-nav {
+    position: relative;
+    z-index: 10;
+}
+
+.greenhouse-container {
+    min-height: 100vh;
+    padding: 60px 40px 180px;
+}
+
+/* Header */
+.page-header {
+    text-align: center;
+    margin-top: 145px;
+    margin-bottom: 50px;
+    position: relative;
+    z-index: 20;
+}
+
+.page-header h1 {
+    margin: 0;
+    font-size: 3rem;
+    font-weight: 700;
+    color: white;
+    text-shadow: 0 4px 18px rgba(0,0,0,0.35);
+}
+
+.page-header p {
+    margin-top: 12px;
+    font-size: 1.1rem;
+    opacity: 0.9;
+}
+
+/* Grid */
+.greenhouse-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 30px;
+    margin-top: 30px;
+}
+
+/* Cards */
+.greenhouse-card {
+    background: rgba(14, 42, 18, 0.72);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+
+    border-radius: 28px;
+    border: 1px solid rgba(180, 255, 180, 0.08);
+
+    box-shadow:
+        0 18px 40px rgba(0,0,0,0.25),
+        inset 0 1px 0 rgba(255,255,255,0.04);
+
+    padding: 24px;
+}
+
+.card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.card-header h2 {
+    margin: 0;
+    font-size: 1.8rem;
+}
+
+.status-badge {
+    padding: 8px 14px;
+    border-radius: 999px;
+    font-size: 0.8rem;
+    font-weight: 600;
+}
+
+.status-badge.active {
+    background: rgba(106, 255, 120, 0.18);
+    color: #caffc6;
+}
+
+.card-content p {
+    margin: 0 0 14px;
+    font-size: 1rem;
+}
+
+.card-content ul {
+    margin: 0;
+    padding-left: 20px;
+    line-height: 1.9;
+}
+
+.card-button {
+    display: block;
+    width: 100%;
+    text-align: center;
+
+    padding: 14px;
+    margin-top: 20px;
+
+    background: rgba(60, 140, 50, 0.45);
+    border: none;
+    border-radius: 14px;
+
+    color: white;
+    font-size: 0.95rem;
+    font-weight: 600;
+    text-decoration: none;
+
+    cursor: pointer;
+    transition: 0.25s ease;
+}
+
+.card-button:hover {
+    background: rgba(80, 170, 60, 0.65);
+    transform: translateY(-2px);
+}
+
+/* Bottom Navigation (identisch Home) */
+.bottom-nav {
+    position: fixed;
+    left: 50%;
+    transform: translateX(-50%);
+    bottom: 20px;
+
+    width: calc(100% - 40px);
+    max-width: 1650px;
+    height: 138px;
+
+    display: flex;
+    justify-content: space-evenly;
+    align-items: center;
+
+    padding: 0 20px;
+    gap: 8px;
+
+    background: rgba(14, 42, 18, 0.72);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+
+    border-radius: 32px;
+    border: 1px solid rgba(180, 255, 180, 0.08);
+
+    box-shadow:
+        0 18px 40px rgba(0,0,0,0.25),
+        inset 0 1px 0 rgba(255,255,255,0.04);
+}
+
+/* Navigation Items (identisch Home) */
+.nav-item {
+    flex: 1;
+    height: 100%;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+
+    text-decoration: none;
+    color: rgba(255,255,255,0.92);
+
+    transition: all 0.25s ease;
+}
+
+.nav-item:hover {
+    transform: translateY(-3px);
+    color: #dfffd7;
+}
+
+.nav-item.active {
+    color: #baff95;
+}
+
+.nav-item i {
+    font-size: 1.55rem;
+}
+
+.nav-item span {
+    font-size: 0.95rem;
+    font-weight: 600;
+}
+
+.nav-item small {
+    font-size: 0.68rem;
+    opacity: 0.70;
+}
+
+/* Tablet */
+@media (max-width: 1300px) {
+    .bottom-nav {
+        height: 120px;
+    }
+
+    .nav-item i {
+        font-size: 1.3rem;
+    }
+
+    .nav-item span {
+        font-size: 0.8rem;
+    }
+
+    .nav-item small {
+        font-size: 0.58rem;
+    }
+}
+
+/* Mobile */
+@media (max-width: 768px) {
+    body.greenhouse-page {
+        overflow: auto;
+    }
+
+    .greenhouse-background {
+        background-position: center center;
+    }
+
+    .greenhouse-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .greenhouse-container {
+        padding: 30px 15px 120px;
+    }
+
+    .page-header h1 {
+        font-size: 2.1rem;
+    }
+
+    .bottom-nav {
+        width: calc(100% - 10px);
+        left: 5px;
+        right: 5px;
+        transform: none;
+
+        bottom: 5px;
+        height: 92px;
+
+        border-radius: 20px;
+
+        overflow-x: auto;
+        justify-content: flex-start;
+        padding: 0 8px;
+        gap: 6px;
+    }
+
+    .nav-item {
+        min-width: 95px;
+        flex: none;
+    }
+
+    .nav-item i {
+        font-size: 1.1rem;
+    }
+
+    .nav-item span {
+        font-size: 0.68rem;
+    }
+
+    .nav-item small {
+        font-size: 0.52rem;
+    }
+}
